@@ -1,1 +1,29 @@
-This is a Test, Hello GitLab!
+spectral-norm:
+time c++:
+real	0m0.008s
+user	0m0.002s
+sys	0m0.000s
+time python3:
+real	0m0.196s
+user	0m0.183s
+sys	0m0.008s
+
+Nbody:
+time c++:
+real	0m0.004s
+user	0m0.000s
+sys	0m0.002s
+time python3:
+real	0m0.069s
+user	0m0.061s
+sys	0m0.005s
+
+Mandelbrot:
+time c++:
+real	0m0.010s
+user	0m0.007s
+sys	0m0.000s
+time python3:
+real	0m0.171s
+user	0m0.179s
+sys	0m0.021s

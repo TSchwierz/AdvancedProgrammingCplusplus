@@ -1,5 +1,9 @@
 cd $1
-g++ -o execute $1.cpp 
-./execute
-rm execute
+for n in $1*.cpp
+do
+       	g++ -o execute $n
+	echo executing $n:
+	./execute
+	rm execute
+done
 cd ..

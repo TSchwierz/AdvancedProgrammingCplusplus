@@ -28,15 +28,18 @@ int main(int argc, char ** argv)
     unsigned int in = input;
     vector<int> aux;
     while(in>0){
-        aux.insert(aux.begin(), in%32);
-        in = int(in/32);
+        aux.insert(aux.begin(), in&31);
+        in = int(in>>5);
     }
     if (in>0)
         aux.insert(aux.begin(), in);
-    char* output = new char[aux.size()];
+    if (input==0)
+        aux.push_back(in);
+    char* output = new char[aux.size()+1];
     for(int i=0; i<aux.size(); i++){
         output[i] = toUnicode(aux[i]);
     }
+    strcat(output, "\0");
     cout << "Your input was " << input << "(base10)" << endl;
     cout << "In base32 this number is:" << output << endl;
     //cout << 0 << ", " << '0' << ", " << '\0' << ", " << 48 << endl;

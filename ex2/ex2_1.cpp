@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <iostream>
+#include <string.h>
 
 using namespace std;
 
@@ -35,6 +36,27 @@ void sort (int arr[], int arr2[], int n){
     cout << endl;
     cout << "refernc sorted Array is:";
     for(int i=0;i<n;i++){
+        cout << arr2[i] << ", ";
+    }
+    cout << endl;
+}
+
+void order(const char*& a, const char*& b){
+    const char* aux = a;
+    if (strcmp(a, b)>0){
+        a = b;
+        b = aux;
+    }
+}
+
+void sort (const char* arr[], int n){
+    for (int i=0;i<n-1;i++){
+        for (int j=0;j<n-1-i;j++){
+            order(arr[j], arr[j+1]);
+        }
+    }
+    cout << " sorted Array is:";
+    for(int i=0;i<n;i++){
         cout << arr[i] << ", ";
     }
     cout << endl;
@@ -53,5 +75,15 @@ int main()
     }
     cout << endl;
     sort(rand_arr, rand_arr2, n);
+
+    //warning: ISO C++ forbids converting a string constant to ‘char*’
+    const char* strings[] = {"Foo", "Bar", "Lama", "Ozelot", "Random", "Pi", "Killimanjaro", "Mount Vinus", "Rammstein", "Warning"};
+    cout << "Random Array is:";
+    for(int i=0;i<n;i++){
+        cout << strings[i] << ", ";
+    }
+    cout << endl;
+    sort(strings, n);
+
     return 0;
 }

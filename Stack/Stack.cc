@@ -1,57 +1,36 @@
 #include <iostream>
+#include "Stack.h"
 using namespace std ;
 
-const int LEN = 80 ; // default stack length
+Stack::Stack() {Stack::init();}
+void Stack::init() { count = 0 ; }
+int Stack::nitems() { return count ; }
+bool Stack::full() { return (count==LEN) ; }
+bool Stack::empty() { return (count==0) ; }
 
-struct Stack {
-  // Implementation
-  double s[LEN] ;
-  int count ;
-
-  // Interface
-  void init() { count = 0 ; }
-  int nitems() { return count ; }
-  bool full() { return (count==LEN) ; }
-  bool empty() { return (count==0) ; }
-
-  void push(double c) { 
-    if (full()) {
-      cout << "Stack::push() Error: stack is full" << endl ;
-      return ;
-    }
-    s[count++] = c ;
+void Stack::push(double c) { 
+  if (full()) {
+    cout << "Stack::push() Error: stack is full" << endl ;
+    return ;
   }
-  
-  double pop() { 
-    if (empty()) {
-      cout << "Stack::pop() Error: stack is empty" << endl ;
-      return 0 ;
-    }    
-    return s[--count] ;
-  }
-} ;
+  s[count++] = c ;
+}
 
+double Stack::pop() { 
+  if (empty()) {
+    cout << "Stack::pop() Error: stack is empty" << endl ;
+    return 0 ;
+  }    
+  return s[--count] ;
+}
 
-int main() {
-  
-  Stack s ;
-  s.init() ; // initialize Stack
-  
-  // Write doubles into Stack
-  int i ;
-  for (i=0 ; i<10 ; i++) {
-    cout << "pushing value " << i*i << " in stack" << endl ;
-    s.push(i*i) ;
+void Stack::inspect(){
+  if (Stack::empty()){
+    cout << "Stack is empty" << endl;
   }
-  
-  // Count doubles in fifo
-  cout << s.nitems() << " value in stack" << endl ;
-  
-  // Read doubles back from fifo
-  while (!s.empty()) {
-    double val = s.pop() ;
-    cout << "popping value " << val << " from stack" << endl ;
+  else{
+  for(int i=count-1;i>=0;i--){
+    cout << "Stack[" << i << "]=" << s[i] << endl;
   }
-
-  return 0 ;
+  }
 }

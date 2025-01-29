@@ -1,5 +1,11 @@
 cd $1
-if [ -z "$2" ]
+if [ $1 = "Stack" ]
+then
+	echo 'converting main'
+	g++ -o execute main.cpp Stack.cc
+	./execute
+	rm execute
+elif [ -z "$2" ]
 then
 	for n in $1*.cpp
 		do

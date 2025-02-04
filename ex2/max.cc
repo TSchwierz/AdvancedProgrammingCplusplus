@@ -1,16 +1,21 @@
-#include "max.hh"
-int max (int a, int b){
-    return a>b ? a : b;
+namespace mylib{
+int min (int a, int b){
+    return a<b ? a : b;
 }
 
-int max (double a, double b){
-    return a>b ? a : b;
+double min (double a, double b){
+    return a<b ? a : b;
 }
 
-int max (int a[], int len){
-    return std::sort(a, len)[len-1];
+int min (int arr[], int b, int n){
+    int highest = b;
+    for (int i=0; i<n; i++){
+        highest = arr[i] > highest ? arr[i] : highest;
+    }
+    return highest;
 }
 
-int max (int a, double b){
-    return a>b ? a : b;
+double min (int a, double b){
+    return a<b ? a : b;
+}
 }

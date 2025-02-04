@@ -1,16 +1,21 @@
-#include "min.hh"
+namespace mylib{
 int min (int a, int b){
     return a<b ? a : b;
 }
 
-int min (double a, double b){
+double min (double a, double b){
     return a<b ? a : b;
 }
 
-int min (int a[], int len){
-    return std::sort(a, len)[0];
+int min (int arr[], int b, int n){
+    int lowest = b;
+    for (int i=0; i<n; i++){
+        lowest = arr[i] < lowest ? arr[i] : lowest;
+    }
+    return lowest;
 }
 
-int min (int a, double b){
+double min (int a, double b){
     return a<b ? a : b;
+}
 }

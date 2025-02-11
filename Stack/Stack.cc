@@ -3,16 +3,14 @@
 #include <vector>
 using namespace std ;
 
-Stack::Stack(int len=10) {Stack::init(len);} // using default argument on constructor
-/* specifing the size can be useful if the maximal needed space is known 
-beforehand to minimise the need to call the memory intensive grow method. */
+Stack::Stack(int size=10) {Stack::init(size, 0);} 
 int Stack::nitems() { return count; }
 bool Stack::full() { return (count==size) ; }
 bool Stack::empty() { return (count==0) ; }
 
-void Stack::init(int len) { 
-  count = 0 ; 
-  size = len; 
+void Stack::init(int size_, int count_) { 
+  count = count_; 
+  size = size_; 
   s = new double[size];
   }
 
@@ -21,14 +19,17 @@ Stack::~Stack(){
   delete s;
 }
 
+Stack::Stack(Stack& sorigin){
+  init(sorigin.size, sorigin.count);
+  //pointer needs to be copied elementwise
+  for(int i=0;i<count;i++){
+    s[i] = sorigin.s[i];
+  }
+}
+
 void Stack::push(double c) { 
   if (full()) {
     Stack::grow(4);
-    /* The disadvantage of small increase would be an increased computational time.
-    since grow would have to be called everytime a new item is added when full.
-    On the flipside allocating a larger buffer size might result in memory issue quicker.*/
-    //cout << "Stack::push() Error: stack is full" << endl ;
-    //return ;
   }
   s[count++]=c;
 }
@@ -47,7 +48,7 @@ void Stack::inspect(){
   }
   else{
     for(int i=count-1;i>=0;i--){
-      cout << "Stack[" << i << "]=" << s[i] << endl;  double* aux = new double[size];
+      cout << "Stack[" << i << "]=" << s[i] << endl; 
     }
   }
 }

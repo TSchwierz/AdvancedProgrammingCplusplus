@@ -5,26 +5,38 @@ using namespace std ;
 int main() {
   Stack s(10);
 
-  // Write doubles into Stack
-  for (int i=0 ; i<100 ; i++) {
+  for (int i=0 ; i<10 ; i++) {
     cout << "pushing value " << i*i << " in stack" << endl ;
     s.push(i*i) ;
   }
   
-  // Count doubles in fifo
-  cout << s.nitems() << " value(s) in stack" << endl ;
+  Stack scopy(s);
+
+  cout << "s:";
   s.inspect();
-  
-  // Read doubles back from fifo
-  while (!s.empty()) {
-    double val = s.pop() ;
-    cout << "popping value " << val << " from stack" << endl ;
+  cout << "\ns_copy:";
+  scopy.inspect();
+
+  while(!s.empty()){
+    s.pop();
   }
 
+  cout << "s:";
   s.inspect();
+  cout << "\ns_copy:";
+  scopy.inspect();
+
+  for (int i=0 ; i<5 ; i++) {
+    cout << "pushing value " << i*100 << " in stack" << endl ;
+    s.push(i*100) ;
+  }
+
+  cout << "s:";
+  s.inspect();
+  cout << "\ns_copy:";
+  scopy.inspect();
 
   return 0 ;
 }
-/* When pushing 100 values into the stack, the maximum stack lenght is exceeded and any call of the push method triggers the if(full()) assesment.
-In order to exception handle this better in code, one could check the full() method before commiting to push a new value.
+/* the stacks are treated like two different instances and can be manpulated seperatly.
 */

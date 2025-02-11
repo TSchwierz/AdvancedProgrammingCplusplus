@@ -4,6 +4,7 @@
 class Stack {
     public:
         Stack(int len);
+        Stack(Stack& sorigin);
         ~Stack();
         int nitems();
         bool full();
@@ -17,6 +18,6 @@ class Stack {
         int count;
         int size;
         double* s;
-        void init(int len);
+        void init(int, int);
 } ;
 #endif

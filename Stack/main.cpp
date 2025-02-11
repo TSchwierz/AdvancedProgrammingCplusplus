@@ -3,11 +3,10 @@
 using namespace std ;
 
 int main() {
-  Stack s;
+  Stack s(10);
 
   // Write doubles into Stack
-  int i ;
-  for (i=0 ; i<100 ; i++) {
+  for (int i=0 ; i<100 ; i++) {
     cout << "pushing value " << i*i << " in stack" << endl ;
     s.push(i*i) ;
   }

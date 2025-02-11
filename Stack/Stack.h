@@ -1,19 +1,22 @@
 #ifndef Stack_h
 #define Stack_h
-const int LEN = 80 ; // default stack length
+#include <vector>
 class Stack {
     public:
-        Stack();
+        Stack(int len);
+        ~Stack();
         int nitems();
         bool full();
         bool empty(); 
         void push(double c);
         double pop();
         void inspect();
+        void grow(int delta);
 
     private:
-        double s[LEN] ;
-        int count ;
-        void init();
+        int count;
+        int size;
+        double* s;
+        void init(int len);
 } ;
 #endif

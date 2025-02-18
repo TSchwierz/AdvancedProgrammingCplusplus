@@ -20,6 +20,7 @@ int main(int argc, char ** argv){
         |       ^~~~~
 
     Telephone uses cable directly (include it), but so does handset. Since Cable doesnt have the if-not-defined check it is defined twice which throws an error.
+    After fixing it another error appears: 
     */
     return 0;
 }

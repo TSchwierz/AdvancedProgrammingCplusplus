@@ -10,11 +10,7 @@ class Telephone {
 public:
 
   Telephone() { std::cout << "Telephone Constructor " << this << std::endl ; }
-  Telephone(const Telephone& tel){ 
-    cable = Cable(tel.cable); 
-    housing = Housing(tel.housing); 
-    dialer = Dialer(tel.dialer); 
-    handset = Handset(tel.handset);
+  Telephone(const Telephone& tel) : cable(tel.cable), housing(tel.housing), dialer(tel.dialer), handset(tel.handset){ 
     std::cout << "Telephone Copy Constructor " << this << std::endl ; 
     }
   ~Telephone() { std::cout << "Telephone Destructor " << this << std::endl ; }

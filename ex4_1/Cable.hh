@@ -1,5 +1,5 @@
-#ifndef BUTTON_HH
-#define BUTTON_HH
+#ifndef Cable_h
+#define Cable_h
 #include <iostream>
 
 class Cable {

@@ -1,6 +1,5 @@
 #ifndef Stack_h
 #define Stack_h
-#include <vector>
 class Stack {
     public:
         Stack(int len);

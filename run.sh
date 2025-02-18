@@ -2,7 +2,7 @@ cd $1
 if [ $1 = "Stack" ]
 then
 	echo 'converting main'
-	g++ -o execute main.cpp Stack.cc
+	g++ -o execute main.cpp Stack.cc Stack.h Counter.cc Counter.h
 	./execute
 	rm execute
 elif [ -z "$2" ]

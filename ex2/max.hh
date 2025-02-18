@@ -1,4 +1,3 @@
-
 #ifndef MAX_HH
 #define MAX_HH
 namespace mylib{

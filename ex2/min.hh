@@ -1,4 +1,3 @@
-
 #ifndef MIN_HH
 #define MIN_HH
 namespace mylib{

@@ -1,14 +1,22 @@
 #include "CaloCell.h"
-CaloCell::CaloCell(int id, double initial_energy){
+CaloCell::CaloCell(){
+    ID = 0;
+    energy = 0.0;
+}
+CaloCell::CaloCell(int id = 0, double initial_energy = 0.0){
     ID = id;
     energy = initial_energy;
 }
+CaloCell::CaloCell(const CaloCell& cell_copy){
+    ID = cell_copy.ID;
+    energy = cell_copy.energy;
+}
 CaloCell::~CaloCell(){
 }
-int CaloCell::getID(){
+int CaloCell::getID() const{
     return ID;
 }
-double CaloCell::getEnergy(){
+double CaloCell::getEnergy() const{
     return energy;
 }
 void CaloCell::setID(int new_id){

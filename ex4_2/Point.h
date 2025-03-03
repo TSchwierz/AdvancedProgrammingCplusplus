@@ -8,7 +8,7 @@ class Point{
         double getY() const;
         double getZ() const;
         void setXYZ(double x_, double y_, double z_);
-        void printPoint();
+        void printPoint() const;
     private:
         void setX(double x);
         void setY(double y);

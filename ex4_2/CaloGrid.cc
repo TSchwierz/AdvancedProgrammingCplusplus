@@ -17,8 +17,10 @@ CaloGrid::CaloGrid(const CaloGrid& grid_c){
     for (int i=0; i<n; i++){
         grid[i] = grid_c.grid[i];
     }
+    std::cout << "Grid Copy Constructor" << std::endl;
 }
 CaloGrid::~CaloGrid(){
+    std::cout << "Deconstrucing grid" <<std::endl; 
     delete[] grid;
 }
 CaloCell* CaloGrid::cell(int x, int y){
@@ -34,7 +36,7 @@ CaloCell* CaloGrid::cell(int x, int y){
 const CaloCell* CaloGrid::cell(int x, int y) const {
     return const_cast<CaloCell*>(this->cell(x,y));
 }
-void CaloGrid::printGrid(){
+void CaloGrid::printGrid() const{
     std::cout << "Grid of size " << nx << "x" << ny << ":" << std::endl;
     for (int i=0;i<nx*ny;i++){
         std::cout << "ID:" << grid[i].getID() << " Energy:" << grid[i].getEnergy() << std::endl;

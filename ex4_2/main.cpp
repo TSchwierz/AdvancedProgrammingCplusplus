@@ -22,18 +22,19 @@ int main(int argc, char ** argv){
     gcell->setEnergy(666);
     const CaloCell* g_const_cell = grid.cell(1,0);
     cout << "const cell energy: " << g_const_cell->getEnergy() << endl;
-    //g_const_cell->setEnergy(333); // This line throws an error at compiling
+    //g_const_cell->setEnergy(333); // This line throws an error at compiling (as it should)
     cout << "p:(" << p.getX() << ", " << p.getY() << ", " << p.getZ() << ")" << endl;
     cout << "ID:" << cell.getID() << " Energy:" << cell.getEnergy() << endl;
     grid.printGrid();
     cout << " --- Test Calorimeter --- " << endl;
     Calorimeter meter(10, 2);
     const CaloGrid mgrid = meter.getGrid();
-    //mgrid.printGrid();
+    mgrid.printGrid();
     meter.setPosition(p.getX(), p.getY(), p.getZ());
-    /*
-    meter.setGrid(grid);
-    */
+    cout << "set grid" << endl;
+    
+    meter.setGrid(grid); //<- this makes trouble
+    
     meter.getPosition().printPoint();
     meter.getGrid().printGrid();
     return 0;

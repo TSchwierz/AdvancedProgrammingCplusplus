@@ -8,7 +8,7 @@ class CaloGrid{
         ~CaloGrid();
         CaloCell* cell(int x, int y);
         const CaloCell* cell(int x, int y) const;
-        void printGrid();
+        void printGrid() const;
     private:
         int nx;
         int ny;

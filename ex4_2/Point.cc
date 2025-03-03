@@ -15,6 +15,6 @@ void Point::setXYZ(double x_, double y_, double z_){
 void Point::setX(double x_) {x = x_;}
 void Point::setY(double y_) {y = y_;}
 void Point::setZ(double z_) {z = z_;}
-void Point::printPoint(){
+void Point::printPoint() const{
     std::cout << "Point:(x, y, z)=" << x << ", " << y << ", " << z << ")" << std::endl;
 }

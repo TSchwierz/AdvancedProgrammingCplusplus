@@ -1,16 +1,18 @@
 #ifndef ARRAY_HH
 #define ARRAY_HH
+#include <iostream>
 
+template<class T>
 class Array {
 public:
 
   Array(int size) : _size(size) {
-    _arr = new double[_size] ;
+    _arr = new T[_size] ;
   }
 
 
   Array(const Array& other) : _size(other._size) {
-    _arr = new double[other._size] ;
+    _arr = new T[other._size] ;
 
     // Copy elements
     for (int i=0 ; i<_size ; i++) {
@@ -35,18 +37,30 @@ public:
     return *this ;
   }
 
-  double& operator[](int index) {
-    return _arr[index] ;
+  T& operator[](int index) {
+    if (index < _size and index >= 0) {
+      return _arr[index] ;
+      }
+    else{
+      std::cerr << "index " << index << "outside of size " << _size << std::endl;
+      //throw std::out_of_range();
+    }
   }
-  const double& operator[](int index) const {
-    return _arr[index] ;
+  const T& operator[](int index) const {
+    if (index < _size and index >=0) {
+      return _arr[index] ;
+      }
+    else{
+      std::cerr << "index " << index << "outside of size " << _size << std::endl;
+      return (T)(-1);
+    }
   }
 
   int size() const { return _size ; }
 
   void resize(int newSize) {
     // Allocate new array
-    double* newArr = new double[newSize] ;
+    T* newArr = new T[newSize] ;
 
     // Copy elements
     for (int i=0 ; i<_size ; i++) {
@@ -62,7 +76,7 @@ public:
 
 private:
   int _size ;
-  double* _arr ;
+  T* _arr ;
 } ;
 
 #endif

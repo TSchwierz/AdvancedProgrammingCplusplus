@@ -6,14 +6,15 @@ template<class T>
 class Array {
 public:
 
-  Array(int size) : _size(size) {
+  Array(int size, T default_value) : _size(size) {
     _arr = new T[_size] ;
+    _default = default_value;
   }
 
 
-  Array(const Array& other) : _size(other._size) {
+  Array(const Array& other, T default_value) : _size(other._size) {
     _arr = new T[other._size] ;
-
+    _default = default_value;
     // Copy elements
     for (int i=0 ; i<_size ; i++) {
       _arr[i] = other._arr[i] ;
@@ -34,26 +35,27 @@ public:
     for (int i=0 ; i<_size ; i++) {
       _arr[i] = other._arr[i] ;
     }
+    _default = other._default;
     return *this ;
   }
 
   T& operator[](int index) {
-    if (index < _size and index >= 0) {
-      return _arr[index] ;
-      }
-    else{
-      std::cerr << "index " << index << "outside of size " << _size << std::endl;
-      //throw std::out_of_range();
+    if(index >= _size){
+      resize(index+1);
     }
+    if(index < 0){
+      index = _size - ((-1*index)%_size); // functionality from python where -1 = last element, -2 = 2nd to last, etc.
+    }
+    return _arr[index];
   }
   const T& operator[](int index) const {
-    if (index < _size and index >=0) {
-      return _arr[index] ;
-      }
-    else{
-      std::cerr << "index " << index << "outside of size " << _size << std::endl;
-      return (T)(-1);
+    if(index >= _size){
+      resize(index+1);
     }
+    if(index < 0){
+      index = _size - ((-1*index)%_size); // functionality from python where -1 = last element, -2 = 2nd to last, etc.
+    }
+    return _arr[index];
   }
 
   int size() const { return _size ; }
@@ -66,6 +68,9 @@ public:
     for (int i=0 ; i<_size ; i++) {
       newArr[i] = _arr[i] ;
     }
+    for (int j=_size; j < newSize; j++){
+      newArr[j] = _default;
+    }
 
     // Delete old array and install new one
     delete[] _arr ;
@@ -77,6 +82,7 @@ public:
 private:
   int _size ;
   T* _arr ;
+  T _default;
 } ;
 
 #endif

@@ -12,12 +12,12 @@ class Stack {
         void push(double c);
         double pop();
         void inspect();
-        void grow(int delta);
 
     private:
         int count;
         int size;
         double* s;
         void init(int, int);
+        void grow(unsigned int delta);
 } ;
 #endif

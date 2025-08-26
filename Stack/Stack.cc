@@ -16,7 +16,7 @@ void Stack::init(int size_, int count_) {
 
 Stack::~Stack(){
   cout << "Deconstructing" << endl;
-  delete s;
+  delete[] s;
 }
 
 Stack::Stack(Stack& sorigin){
@@ -53,15 +53,12 @@ void Stack::inspect(){
   }
 }
 
-void Stack::grow(int delta){
-  if (delta <= 0){
-    cout << "Delta should be positive int but was :" << delta << endl;
-  }
+void Stack::grow(unsigned int delta){
   size += delta;
   double* aux = new double[size];
   for(int i = 0 ;i<count;i++){
     aux[i] = s[i];
   }
-  delete s;
+  delete[] s;
   s = aux;
 }

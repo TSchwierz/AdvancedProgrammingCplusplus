@@ -9,8 +9,10 @@ public:
   Array(int size, T default_value) : _size(size) {
     _arr = new T[_size] ;
     _default = default_value;
+    for (int i=0 ; i<_size ; i++) {
+      _arr[i] = _default ;
+    }
   }
-
 
   Array(const Array& other, T default_value) : _size(other._size) {
     _arr = new T[other._size] ;
@@ -25,7 +27,6 @@ public:
     delete[] _arr ;
   }
 
-
   Array& operator=(const Array& other) 
   {
     if (&other==this) return *this ;
@@ -39,28 +40,31 @@ public:
     return *this ;
   }
 
-  T& operator[](int index) {
+  T& operator[](unsigned int index) {
     if(index >= _size){
       resize(index+1);
-    }
-    if(index < 0){
-      index = _size - ((-1*index)%_size); // functionality from python where -1 = last element, -2 = 2nd to last, etc.
     }
     return _arr[index];
   }
-  const T& operator[](int index) const {
+  const T& operator[](unsigned int index) const {
     if(index >= _size){
-      resize(index+1);
-    }
-    if(index < 0){
-      index = _size - ((-1*index)%_size); // functionality from python where -1 = last element, -2 = 2nd to last, etc.
+      throw std::invalid_argument("Index is out of range of const array size. Use non-constant version to automatically resize");
     }
     return _arr[index];
   }
 
   int size() const { return _size ; }
 
+private:
+  int _size ;
+  T* _arr ;
+  T _default;
+
   void resize(int newSize) {
+    if (newSize<_size){
+      throw std::invalid_argument("new size should be larger than the existing one");
+    }
+
     // Allocate new array
     T* newArr = new T[newSize] ;
 
@@ -77,12 +81,6 @@ public:
     _size = newSize ;
     _arr = newArr ;
   }
-
-
-private:
-  int _size ;
-  T* _arr ;
-  T _default;
 } ;
 
 #endif

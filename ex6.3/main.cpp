@@ -1,5 +1,5 @@
 #include <iostream>
-#include "Array.hh"
+//#include "Array.hh"
 #include "Stack.h"
 
 using namespace std;

@@ -7,13 +7,13 @@
 using namespace std;
 
 char* join(const char* a, const char* b){
-    char* result = new char[strlen(a)+strlen(b)];
+    char* result = new char[strlen(a)+strlen(b)+1];
     strcpy(result, a);
     strcat(result,b);
     return result;
 }
 char* joinb(const char* a, const char* b){
-    char* result = new char[strlen(a)+strlen(b)+1];
+    char* result = new char[strlen(a)+strlen(b)+2];
     strcpy(result, a);
     strcat(result, " ");
     strcat(result,b);
@@ -25,7 +25,7 @@ int main() {
     char* b = joinb("duck","soup");
     cout << a << endl;
     cout << b << endl;
-    delete a, b;
+    delete[] a, b;
     return 0;
 }
 
@@ -57,5 +57,5 @@ would you fix it?
 
 Memory is allocated and returned by the methods, so main has to handle the leak. 
 If main remains like given by the exercise, the return value is never saved as a variable.
-I'm unsure if in C++ the cout actually deletes unsafed return values, so I changed main to explicitly delete them.
+I'm unsure if in C++ the cout actually deletes unsaved return values, so I changed main to explicitly delete them.
 */

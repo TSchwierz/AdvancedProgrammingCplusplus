@@ -8,7 +8,7 @@ bool isPalindrome(vector<T> v){
     auto it_inc = v.begin();
     auto it_dec = v.end() - 1;
 
-    while(it_inc != v.end()){
+    while(it_inc < it_dec){
         if(*it_inc!=*it_dec){
             return false;
         }

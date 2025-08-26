@@ -25,7 +25,7 @@ int main(int argc, char ** argv){
     while(ifs.getline(content, 100)){
         cout << content << endl;
         line_count++;
-        char_count += strlen(content);
+        char_count += strlen(content) + 1; // adding +1 because the end of a line is a character as well
 
         istringstream sstream(content);
         while(sstream >> word){

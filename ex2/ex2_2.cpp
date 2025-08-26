@@ -27,6 +27,10 @@ double min (int a, double b){
     return a<b ? a : b;
 }
 
+double min (double a, int b){
+    return a<b ? a : b;
+}
+
 int main(){
     int a = 5, b = 9;
     double c = 3.14, d = 4.20;
@@ -44,3 +48,8 @@ int main(){
 
     return 0;
 }
+
+/* The explicit typecasting is necessary because none of the original 3 functions would fit the (int, double) types. 
+If this would be the case the program had to conduct an implicity conversion of a from int to double, or of b from double to int.
+Both cases could result in inaccuracies and compilation errors. 
+*/

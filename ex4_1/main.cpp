@@ -30,6 +30,8 @@ int main(int argc, char ** argv){
     That means that for the telephone it first goes into cable, then into housing. But since housing includes classes of it own,
     it first constructs the chassis then the shell before finishing the housing construction.
     The deconstructing follows a last in-first out routine
+
+    After checking again, I do not see any issue with parts of the telephone object not being copied correctly
     */
 
     return 0;

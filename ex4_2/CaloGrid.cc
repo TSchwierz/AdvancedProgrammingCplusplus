@@ -23,8 +23,8 @@ CaloGrid::~CaloGrid(){
     std::cout << "Deconstrucing grid" <<std::endl; 
     delete[] grid;
 }
-CaloCell* CaloGrid::cell(int x, int y){
-    if (x<nx and y < ny){
+const CaloCell* CaloGrid::cell(int x, int y) const {
+    if (x>=0 and x<nx and y>=0 and y < ny){
         int i = nx*y+x;
         return &grid[i];
     }
@@ -33,12 +33,26 @@ CaloCell* CaloGrid::cell(int x, int y){
         return NULL;
     }
 }
-const CaloCell* CaloGrid::cell(int x, int y) const {
-    return const_cast<CaloCell*>(this->cell(x,y));
+CaloCell* CaloGrid::cell(int x, int y){
+    return const_cast<CaloCell*>(static_cast<const CaloGrid*>(this)->cell(x, y));
 }
 void CaloGrid::printGrid() const{
     std::cout << "Grid of size " << nx << "x" << ny << ":" << std::endl;
     for (int i=0;i<nx*ny;i++){
         std::cout << "ID:" << grid[i].getID() << " Energy:" << grid[i].getEnergy() << std::endl;
     }
+}
+
+CaloGrid& CaloGrid::operator=(const CaloGrid& other) {
+    delete[] grid;     // Free current memory
+    
+    nx = other.nx;
+    ny = other.ny;
+    int n = nx * ny;
+    grid = new CaloCell[n];  // Allocate new memory
+    
+    for (int i = 0; i < n; i++) {
+        grid[i] = other.grid[i];  // Deep copy
+    }
+    return *this;
 }

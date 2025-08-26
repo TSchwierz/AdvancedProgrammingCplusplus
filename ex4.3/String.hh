@@ -1,4 +1,5 @@
 #include <cstring>
+#include <stdexcept>
 #ifndef STRING_HH
 #define STRING_HH
 class String {
@@ -25,12 +26,6 @@ public:
     return *this;
   }
 
-  String operator+(const String& other){
-    String temp = *this;
-    temp += other;
-    return temp;
-  }
-
   operator const char*() const{
      return _s;
   }
@@ -43,7 +38,7 @@ public:
     strncpy(temp, _s+start, len);
     temp[len]= '\0';
     String result(temp);
-    delete temp;
+    delete[] temp;
     return result;
   }
 
@@ -67,5 +62,10 @@ private:
   } 
 
 } ;
+
+String operator+(String one, const String& other){
+  one += other;
+  return one;
+}
 
 #endif 

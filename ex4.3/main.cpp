@@ -23,5 +23,9 @@ int main(int argc, char ** argv){
 
     return 0;
 }
-/* i) why adding string literals work:
+/* 
++operator should indeed be defined as a global function rather than member function.
+That way using " obj + 'Hi' " works just as well as " 'Hi' + obj " does.
+
+i) Adding string literals works because C++ implicitly converts the type of the literal to string and then applies the +operator.
 */

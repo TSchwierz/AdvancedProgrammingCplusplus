@@ -13,11 +13,12 @@ public:
   // Implementation of abstract interface
   virtual double surface() const { return _size * _size ; }
   virtual double circumference() const { return 4 * _size ; }
+  virtual const char* shapeName() const { return "Square"; }
 
 private:
 
   double _size ;
 
-} ;
+} ; 
 
 #endif

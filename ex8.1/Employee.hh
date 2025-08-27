@@ -16,7 +16,7 @@ public:
   double salary() const { return _salary ; }
 
   // Print functions
-  void businessCard(ostream& os = cout) const {
+  virtual void businessCard(ostream& os = cout) const {
     os << "   +------------------+  " << endl
        << "   | ACME Corporation |  " << endl 
        << "   +------------------+  " << endl

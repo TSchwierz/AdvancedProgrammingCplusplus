@@ -10,7 +10,7 @@ class Handset {
 public:
 
   Handset() { std::cout << "Handset Constructor " << this << std::endl ; }
-  Handset(const Handset&) { std::cout << "Handset Copy Constructor " << this << std::endl ; }
+  Handset(const Handset& h) : mouthpiece(h.mouthpiece), earpiece(h.earpiece), cable(h.cable) { std::cout << "Handset Copy Constructor " << this << std::endl ; }
   ~Handset() { std::cout << "Handset Destructor " << this << std::endl ; }
 
 private:

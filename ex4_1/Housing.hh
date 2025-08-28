@@ -9,7 +9,7 @@ class Housing {
 public:
 
   Housing() { std::cout << "Housing Constructor " << this << std::endl ; }
-  Housing(const Housing&) { std::cout << "Housing Copy Constructor " << this << std::endl ; }
+  Housing(const Housing& h) : chassis(h.chassis), shell(h.shell) { std::cout << "Housing Copy Constructor " << this << std::endl ; }
   ~Housing() { std::cout << "Housing Destructor " << this << std::endl ; }
 
 private:

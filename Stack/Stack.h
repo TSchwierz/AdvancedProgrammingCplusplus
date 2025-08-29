@@ -11,7 +11,7 @@ class Stack {
         void push(double c);
         double pop();
         void inspect();
-        void grow(int delta);
+        void grow(unsigned int delta);
 
     private:
         int count;

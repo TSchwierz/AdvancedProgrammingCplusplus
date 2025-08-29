@@ -6,6 +6,7 @@
 #include <random>
 #include <mutex>
 #include <condition_variable>
+#include <vector>
 
 using namespace std;
 
@@ -41,10 +42,9 @@ void produce(){
     cv.notify_all();
 }
 
-void consume(){
+void consume(int t_max=200){
     random_device d;
     mt19937 mt(d());
-    int t_max = 100;
     uniform_int_distribution<> distr(0., t_max);
 
     while(true){
@@ -60,17 +60,35 @@ void consume(){
         int n = distr(mt);
         this_thread::sleep_for(chrono::milliseconds(n));
         
-        cout << b << endl;
+        cout << b << " Consumer " << this_thread::get_id() << endl;
     }
 }
 
-int main(){
-    
+int main(int argc, char* argv[]){
+    int n = 2;
+    int t_max = 200;
+
+    try{
+    t_max = stoi(argv[1]);
+    n = stoi(argv[2]);
+    cout << "Using t_max=" << t_max << " and n=" << n <<endl;
+    }
+    catch(const exception& e){
+        cout << "Couldn't parse in-line arguments. Using defaults." << endl;
+    }
+
+
     thread t1 {produce}; 
-    thread t2 {consume};
-    
+
+    vector<thread> consumers;
+    for (int i=0;i<n;i++){
+        consumers.push_back(thread{consume, t_max});
+    }
+
     t1.join();
-    t2.join();
+    for (auto& t : consumers){
+        t.join();
+    }
 
     return 0;
 }
